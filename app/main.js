@@ -1,7 +1,7 @@
 import { categories, defaultTransactions, groups, months, profile } from './data.js';
 import {
-  breakdown, budget, budgetSummary, budgetTotals, dashboard, goals, groupTotal, money,
-  navigation, planning, routes, rowRemaining, rowUsed, sources, sum, tips, tracker, transactionRows,
+  breakdown, budget, budgetSummary, budgetTotals, compare, dashboard, goals, groupTotal, money,
+  navigation, percentileFor, planning, routes, rowRemaining, rowUsed, sources, sum, takeHomeFor, tips, tracker, transactionRows,
 } from './views.js';
 
 const storageKey = 'household-ledger-v1';
@@ -23,7 +23,7 @@ function save() {
 const main = document.querySelector('main');
 const nav = document.querySelector('#nav');
 const byId = id => document.getElementById(id);
-const views = { '/': dashboard, '/budget': budget, '/tracker': tracker, '/goals': goals, '/plan': planning, '/tips': tips, '/sources': sources };
+const views = { '/': dashboard, '/budget': budget, '/tracker': tracker, '/goals': goals, '/plan': planning, '/compare': compare, '/tips': tips, '/sources': sources };
 
 function render(focus = false) {
   const requested = location.hash.slice(1);
@@ -87,6 +87,11 @@ function updateCalculators() {
   });
   result('debt-result', ['debt', 'apr', 'payment'], payoff);
   result('emergency-result', ['essentials', 'coverage'], (essentials, coverage) => `<strong>${money(essentials * coverage)}</strong><span>Cash cushion target</span>`);
+  result('income-result', ['gross-pay'], gross => {
+    const monthly = takeHomeFor(gross);
+    const split = profile.allocation.map(value => monthly * value / 100);
+    return `<div class="result-split">${split.map((amount, index) => `<div><span>${groups[index].name} · ${profile.allocation[index]}%</span><b>${money(amount)}</b></div>`).join('')}</div><strong>${money(monthly)} / month take-home</strong><span>${percentileFor(gross)} in the U.S. (Census P60-286 ladder)</span>`;
+  });
 }
 
 main.addEventListener('input', ({ target }) => {

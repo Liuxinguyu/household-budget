@@ -5,6 +5,22 @@ export const profile = {
   allocation: [50, 30, 20],
 };
 export const takeHome = (profile.gross - profile.withholding) / 12;
+export const withholdingRate = profile.withholding / profile.gross;
+// Published U.S. household-income limits, 2024 dollars (Census Bureau, P60-286, Table A-1).
+export const incomeLadder = [
+  { percentile: 10, limit: 19900 },
+  { percentile: 20, limit: 34510 },
+  { percentile: 30, limit: 49520 },
+  { percentile: 40, limit: 65100 },
+  { percentile: 50, limit: 83730 },
+  { percentile: 60, limit: 105500 },
+  { percentile: 70, limit: 135000 },
+  { percentile: 80, limit: 175700 },
+  { percentile: 90, limit: 251000 },
+  { percentile: 95, limit: 335700 },
+];
+export const ladderSource = 'U.S. Census Bureau, Income in the United States: 2024 (P60-286), Table A-1';
+export const ladderRungs = [34510, 65100, 83730, 105500, 175700];
 export const months = [
   { id: '2026-09', name: 'September', day: 30 },
   { id: '2026-10', name: 'October', day: 31 },
